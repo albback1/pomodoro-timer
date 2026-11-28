@@ -1,0 +1,320 @@
+﻿<UserControl x:Class="PomodoroTimer.SettingsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:svg="http://sharpvectors.codeplex.com/svgc/"
+             xmlns:local="clr-namespace:PomodoroTimer"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Background="#CC293523" >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="25*" />
+            <RowDefinition Height="35*" />
+            <RowDefinition Height="51*" />
+            <RowDefinition Height="51*" />
+            <RowDefinition Height="51*" />
+            <RowDefinition Height="51*" />
+            <RowDefinition Height="29*" />
+            <RowDefinition Height="55*" />
+            <RowDefinition Height="47*" />
+            <RowDefinition Height="31*" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="60*" />
+            <ColumnDefinition Width="97*" />
+            <ColumnDefinition Width="97*" />
+            <ColumnDefinition Width="110*" />
+            <ColumnDefinition Width="110*" />
+            <ColumnDefinition Width="97*" />
+            <ColumnDefinition Width="97*" />
+            <ColumnDefinition Width="80*" />
+        </Grid.ColumnDefinitions>
+
+        <!--Time Regulation-->
+        <Viewbox Grid.Column="2" Grid.Row="3" Stretch="Uniform" >
+            <Button 
+                x:Name="UpTime"
+                BorderThickness="0" 
+                Background="{x:Null}"
+                Click="UpTimeButton_Click" 
+                Height="58" 
+                Width="68">
+
+                <svg:SvgViewbox 
+                Source="pack://application:,,,/PomodoroTimer;component/Images/Up_down_button.svg"
+                Cursor="Hand"/>
+            </Button>
+        </Viewbox>
+
+        <Viewbox Grid.Row="4" Grid.Column="2" Stretch="Uniform" Grid.RowSpan="1" >
+            <Grid>
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/Block.svg" />
+
+                <TextBlock  
+            Grid.Row="3" Grid.Column="2"
+            x:Name="TimeBlock"
+            Text="{Binding Time}"
+            FontSize="48"
+            Foreground="#FFEFEFEF" 
+            FontWeight="Bold" 
+            FontFamily="Franklin Gothic Demi" 
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"/>
+
+            </Grid>
+        </Viewbox>
+
+        <Viewbox Grid.Column="2" Grid.Row="5" Stretch="Uniform">
+            <Button 
+            x:Name="DownTime"
+            BorderThickness="0" 
+            Background="{x:Null}"
+            Click="DownTimeButton_Click">
+
+                <svg:SvgViewbox 
+                Source="pack://application:,,,/PomodoroTimer;component/Images/Up_down_button.svg" RenderTransformOrigin="0.5,0.5"
+                Height="58" 
+                Width="68" Cursor="Hand">
+
+                    <svg:SvgViewbox.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform/>
+                            <SkewTransform/>
+                            <RotateTransform Angle="180"/>
+                            <TranslateTransform/>
+                        </TransformGroup>
+                    </svg:SvgViewbox.RenderTransform>
+                </svg:SvgViewbox>
+
+            </Button>
+        </Viewbox>
+
+        <!--Count Regulation-->
+        <Viewbox Grid.Column="3" Grid.Row="3" Stretch="Uniform">
+            <Button 
+            x:Name="UpCount"
+            BorderThickness="0" 
+            Background="{x:Null}"
+            Click="UpCountButton_Click">
+
+                <svg:SvgViewbox 
+                Source="pack://application:,,,/PomodoroTimer;component/Images/Up_down_button.svg"
+                Height="58" 
+                Width="68" 
+                Cursor="Hand" />
+
+            </Button>
+        </Viewbox>
+
+
+        <Viewbox Grid.Row="4" Grid.Column="3" Stretch="Uniform">
+            <Grid>
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/Block.svg"/>
+                <TextBlock  
+            x:Name="CountBlock"
+            Text="{Binding Count}" 
+            FontSize="48"
+            Foreground="#FFEFEFEF" 
+            FontWeight="Bold" 
+            FontFamily="Franklin Gothic Demi" 
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"/>
+            </Grid>
+        </Viewbox>
+        <Viewbox Grid.Column="3" Grid.Row="5" Stretch="Uniform">
+            <Button 
+            x:Name="DownCount"
+            BorderThickness="0" 
+            Background="{x:Null}"
+            Click="DownCountButton_Click">
+
+                <svg:SvgViewbox 
+                Source="pack://application:,,,/PomodoroTimer;component/Images/Up_down_button.svg" RenderTransformOrigin="0.5,0.5"
+                Height="58" 
+                Width="68" Cursor="Hand">
+                    <svg:SvgViewbox.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform/>
+                            <SkewTransform/>
+                            <RotateTransform Angle="180"/>
+                            <TranslateTransform/>
+                        </TransformGroup>
+                    </svg:SvgViewbox.RenderTransform>
+                </svg:SvgViewbox>
+            </Button>
+        </Viewbox>
+
+        <!--Break Time Regulation-->
+        <Viewbox Grid.Column="4" Grid.Row="3" Stretch="Uniform">
+            <Button 
+                x:Name="UpBreak"
+                BorderThickness="0" 
+                Background="{x:Null}"
+                Click="UpBreakButton_Click" >
+
+                <svg:SvgViewbox 
+                Source="pack://application:,,,/PomodoroTimer;component/Images/Up_down_button.svg"
+                Height="58" 
+                Width="68" Cursor="Hand"/>
+            </Button>
+        </Viewbox>
+
+        <Viewbox Grid.Row="4" Grid.Column="4" Stretch="Uniform">
+            <Grid>
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/Block.svg"/>
+
+                <TextBlock  
+                    x:Name="BreakBlock"
+                    Text="{Binding BreakTime}"
+                    FontSize="48"
+                    Foreground="#FFEFEFEF" 
+                    FontWeight="Bold" 
+                    FontFamily="Franklin Gothic Demi" 
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"/>
+            </Grid>
+        </Viewbox>
+
+        <Viewbox Grid.Column="4" Grid.Row="5" Stretch="Uniform">
+            <Button 
+                x:Name="DownBreak"
+                BorderThickness="0" 
+                Background="{x:Null}"
+                Click="DownBreakButton_Click">
+
+                <svg:SvgViewbox 
+                    Source="pack://application:,,,/PomodoroTimer;component/Images/Up_down_button.svg" RenderTransformOrigin="0.5,0.5"
+                    Height="58" 
+                    Width="68" Cursor="Hand">
+                    <svg:SvgViewbox.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform/>
+                            <SkewTransform/>
+                            <RotateTransform Angle="180"/>
+                            <TranslateTransform/>
+                        </TransformGroup>
+                    </svg:SvgViewbox.RenderTransform>
+                </svg:SvgViewbox>
+
+            </Button>
+        </Viewbox>
+
+        <!--Long Break (Relax) regulation-->
+        <Viewbox Grid.Column="5" Grid.Row="3" Stretch="Uniform">
+            <Button 
+        x:Name="UpRelax"
+        BorderThickness="0" 
+        Background="{x:Null}"
+        Click="UpRelax_Click" >
+
+                <svg:SvgViewbox 
+        Source="pack://application:,,,/PomodoroTimer;component/Images/Up_down_button.svg"
+        Height="58" 
+        Width="68" Cursor="Hand"/>
+            </Button>
+        </Viewbox>
+
+        <Viewbox Grid.Row="4" Grid.Column="5" Stretch="Uniform">
+            <Grid>
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/Block.svg" />
+
+                <TextBlock 
+                    x:Name="RelaxBlock"
+                    Text="{Binding RelaxTime}"
+                    FontSize="48"
+                    Foreground="#FFEFEFEF" 
+                    FontWeight="Bold" 
+                    FontFamily="Franklin Gothic Demi" 
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"/>
+
+            </Grid>
+        </Viewbox>
+
+        <Viewbox Grid.Column="5" Grid.Row="5" Stretch="Uniform">
+            <Button 
+                x:Name="DownRelax"
+                BorderThickness="0" 
+                Background="{x:Null}"
+                Click="DownRelax_Click">
+
+                <svg:SvgViewbox 
+                        Source="pack://application:,,,/PomodoroTimer;component/Images/Up_down_button.svg" RenderTransformOrigin="0.5,0.5"
+                        Height="58" 
+                        Width="68" Cursor="Hand" >
+                    <svg:SvgViewbox.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform/>
+                            <SkewTransform/>
+                            <RotateTransform Angle="180"/>
+                            <TranslateTransform/>
+                        </TransformGroup>
+                    </svg:SvgViewbox.RenderTransform>
+                </svg:SvgViewbox>
+
+            </Button>
+        </Viewbox>
+
+        <Viewbox Grid.Row="2" Grid.Column="2" Stretch="Uniform">
+
+            <svg:SvgViewbox 
+        Source="pack://application:,,,/PomodoroTimer;component/Images/WorkLogo.svg" MaxWidth="50" />
+
+        </Viewbox>
+
+        <Viewbox Grid.Row="2" Grid.Column="3" Stretch="Uniform">
+
+            <svg:SvgViewbox 
+    Source="pack://application:,,,/PomodoroTimer;component/Images/CountLogo.svg" />
+
+        </Viewbox>
+        <Viewbox Grid.Row="2" Grid.Column="4" Stretch="Uniform">
+
+            <svg:SvgViewbox 
+        Source="pack://application:,,,/PomodoroTimer;component/Images/BreakLogo.svg" />
+
+        </Viewbox>
+        <Viewbox Grid.Row="2" Grid.Column="5" Stretch="Uniform">
+
+            <svg:SvgViewbox 
+        Source="pack://application:,,,/PomodoroTimer;component/Images/RelaxLogo.svg" />
+
+        </Viewbox>
+
+        <Viewbox Grid.Row="1" Grid.Column="1">
+            <Button
+                x:Name="BackToMenu"
+                BorderThickness="0" 
+                Background="{x:Null}"
+                Click="BackToMenu_Click"
+                Cursor="Hand">
+
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/BackButton.svg"/>
+            </Button>
+
+        </Viewbox>
+
+        <Viewbox Grid.Row="7" Grid.Column="3" Grid.ColumnSpan="2">
+            <Button x:Name="OkButton"
+                    BorderThickness="0" 
+                    Background="{x:Null}"
+                    Cursor="Hand"
+                    Click="OkButton_Click">
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/OkButton.svg"/>
+            </Button>
+        </Viewbox>
+
+        <Viewbox Grid.Row="8" Grid.Column="6" Grid.ColumnSpan="2" Grid.RowSpan="1">
+            <Button BorderThickness="0" 
+                    Background="{x:Null}"
+                    Cursor="Hand"
+                    Click="GoToGitHub_Click">
+                
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/DevSign.svg"/>
+            </Button>
+        </Viewbox>
+
+    </Grid>
+</UserControl>

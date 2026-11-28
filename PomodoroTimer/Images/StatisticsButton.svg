@@ -1,0 +1,11 @@
+<svg width="90" height="70" viewBox="0 0 90 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 70L20 20H30L30 70H20Z" fill="#FBFBFB"/>
+<path d="M40 70L40 10H50L50 70H40Z" fill="#FBFBFB"/>
+<path d="M60 70L60 0H70L70 70H60Z" fill="#FBFBFB"/>
+<path d="M0 60L0 50H10L10 60H0Z" fill="#FBFBFB"/>
+<path d="M10 50L10 40H20V50H10Z" fill="#FBFBFB"/>
+<path d="M30 50V40H40V50H30Z" fill="#FBFBFB"/>
+<path d="M50 40V30H60V40H50Z" fill="#FBFBFB"/>
+<path d="M70 30V20H80V30H70Z" fill="#FBFBFB"/>
+<path d="M80 20V10L90 10V20H80Z" fill="#FBFBFB"/>
+</svg>

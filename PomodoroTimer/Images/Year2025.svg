@@ -1,0 +1,24 @@
+<svg width="190" height="60" viewBox="0 0 190 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 20L0 10L10 10L10 20H0Z" fill="#FBFBFB"/>
+<path d="M10 10L10 0L30 0V10L10 10Z" fill="#FBFBFB"/>
+<path d="M30 30L30 10H40V30H30Z" fill="#FBFBFB"/>
+<path d="M10 40L10 30L30 30V40H10Z" fill="#FBFBFB"/>
+<path d="M0 54L0 40H10L10 54H0Z" fill="#FBFBFB"/>
+<path d="M0 60L0 50L40 50V60L0 60Z" fill="#FBFBFB"/>
+<path d="M100 20V10L110 10V20H100Z" fill="#FBFBFB"/>
+<path d="M110 10V0L130 0V10L110 10Z" fill="#FBFBFB"/>
+<path d="M130 30V10H140V30H130Z" fill="#FBFBFB"/>
+<path d="M110 40V30L130 30V40H110Z" fill="#FBFBFB"/>
+<path d="M100 54V40H110V54H100Z" fill="#FBFBFB"/>
+<path d="M100 60V50L140 50V60L100 60Z" fill="#FBFBFB"/>
+<path d="M50 50L50 10H60L60 50H50Z" fill="#FBFBFB"/>
+<path d="M150 60V50L180 50V60L150 60Z" fill="#FBFBFB"/>
+<path d="M160 30V20H170V30H160Z" fill="#FBFBFB"/>
+<path d="M180 50V30H190V50H180Z" fill="#FBFBFB"/>
+<path d="M157 30V20L180 20V30L157 30Z" fill="#FBFBFB"/>
+<path d="M150 30V10H160V30H150Z" fill="#FBFBFB"/>
+<path d="M80 50V10H90V50H80Z" fill="#FBFBFB"/>
+<path d="M160 10V0L190 0V10L160 10Z" fill="#FBFBFB"/>
+<path d="M60 60V50H80V60H60Z" fill="#FBFBFB"/>
+<path d="M60 10V0L80 0V10L60 10Z" fill="#FBFBFB"/>
+</svg>

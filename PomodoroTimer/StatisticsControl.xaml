@@ -1,0 +1,141 @@
+﻿<UserControl x:Class="PomodoroTimer.StatisticsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:svg="http://sharpvectors.codeplex.com/svgc/"
+             xmlns:local="clr-namespace:PomodoroTimer"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+
+
+    <Grid  Background="#E538524C">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="27*"/>
+            <RowDefinition Height="39*"/>
+            <RowDefinition Height="24*"/>
+            <RowDefinition Height="119*"/>
+            <RowDefinition Height="60*"/>
+            <RowDefinition Height="69*"/>
+            <RowDefinition Height="62*"/>
+            <RowDefinition Height="49*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="84*"/>
+            <ColumnDefinition Width="103*"/>
+            <ColumnDefinition Width="147*"/>
+            <ColumnDefinition Width="184*"/>
+            <ColumnDefinition Width="147*"/>
+            <ColumnDefinition Width="136*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <!-- Заголовки дней недели-->
+        <UniformGrid Grid.Column="2" Columns="7" Grid.ColumnSpan="3" Grid.Row="2">
+
+            <Viewbox StretchDirection="UpOnly" Stretch="Uniform" VerticalAlignment="Top">
+                <TextBlock Text="Mon" HorizontalAlignment="Center" 
+                        Foreground="#FFA2DAA3" 
+                        FontWeight="Bold" 
+                        FontFamily="Franklin Gothic Demi"/>
+            </Viewbox>
+
+            <Viewbox StretchDirection="UpOnly" Stretch="Uniform" VerticalAlignment="Top">
+                <TextBlock Text="Tue" HorizontalAlignment="Center" 
+                       Foreground="#FFA2DAA3" 
+                       FontWeight="Bold" 
+                       FontFamily="Franklin Gothic Demi" />
+            </Viewbox>
+            <Viewbox StretchDirection="UpOnly" Stretch="Uniform" VerticalAlignment="Top">
+                <TextBlock Text="Wed" HorizontalAlignment="Center" 
+                       Foreground="#FFA2DAA3" 
+                       FontWeight="Bold" 
+                       FontFamily="Franklin Gothic Demi" />
+            </Viewbox>
+            <Viewbox StretchDirection="UpOnly" Stretch="Uniform" VerticalAlignment="Top">
+                <TextBlock Text="Thu" HorizontalAlignment="Center" 
+                       Foreground="#FFA2DAA3" 
+                       FontWeight="Bold" 
+                       FontFamily="Franklin Gothic Demi" />
+            </Viewbox>
+            <Viewbox StretchDirection="UpOnly" Stretch="Uniform" VerticalAlignment="Top">
+                <TextBlock Text="Fri" HorizontalAlignment="Center" 
+                       Foreground="#FFA2DAA3" 
+                       FontWeight="Bold" 
+                       FontFamily="Franklin Gothic Demi" />
+            </Viewbox>
+            <Viewbox StretchDirection="UpOnly" Stretch="Uniform" VerticalAlignment="Top">
+                <TextBlock Text="Sat" HorizontalAlignment="Center" 
+                       Foreground="#FFA2DAA3" 
+                       FontWeight="Bold" 
+                       FontFamily="Franklin Gothic Demi" />
+            </Viewbox>
+            <Viewbox StretchDirection="UpOnly" Stretch="Uniform" VerticalAlignment="Top">
+                <TextBlock Text="Sun" HorizontalAlignment="Center" 
+                       Foreground="#FFA2DAA3" 
+                       FontWeight="Bold" 
+                       FontFamily="Franklin Gothic Demi"/>
+            </Viewbox>
+        </UniformGrid>
+
+        <!-- Кнопка "Назад" -->
+        <Viewbox  Grid.Column="2" Grid.Row="6">
+            <Button x:Name="PrevMonthButton"
+            Click="PrevMonthButton_Click" Margin="10" Padding="10,5" FontSize="16"
+            BorderThickness="0" 
+            Background="{x:Null}"
+            Cursor="Hand">
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/ArrowButton.svg" RenderTransformOrigin="0.5,0.5">
+                    <svg:SvgViewbox.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform ScaleX="-1"/>
+                            <SkewTransform/>
+                            <RotateTransform/>
+                            <TranslateTransform/>
+                        </TransformGroup>
+                    </svg:SvgViewbox.RenderTransform>
+                </svg:SvgViewbox>
+            </Button>
+
+        </Viewbox>
+
+        <!-- Кнопка "Вперед" -->
+        <Viewbox x:Name="NextMonthButton" Grid.Column="4" Grid.Row="6">
+
+            <Button 
+            Click="NextMonthButton_Click" Margin="10" Padding="10,5" FontSize="16"
+            BorderThickness="0" 
+            Background="{x:Null}"
+            Cursor="Hand">
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/ArrowButton.svg"/>
+            </Button>
+        </Viewbox>
+
+
+        <!-- Заголовок месяца -->
+        <Viewbox Grid.Column="3" Grid.Row="1">
+            <TextBlock x:Name="MonthHeader"  
+               HorizontalAlignment="Center" VerticalAlignment="Center"
+               FontWeight="Bold" Foreground="White"/>
+        </Viewbox>
+
+        <!-- Календарь -->
+        <ScrollViewer Grid.Column="2" Grid.ColumnSpan="3" Grid.Row="3" Grid.RowSpan="3" VerticalScrollBarVisibility="Auto" Margin="0,5,0,0">
+            <UniformGrid x:Name="CalendarGrid" Columns="7" Rows="6"/>
+        </ScrollViewer>
+
+        <!-- Кнопка "Вернуться" -->
+        <Viewbox Grid.Column="1" Grid.Row="1">
+            <Button
+                x:Name="BackToMenu"
+                BorderThickness="0" 
+                Background="{x:Null}"
+                Cursor="Hand"
+                Click="BackToMenu_Click">
+
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/BackButton.svg"/>
+            </Button>
+        </Viewbox>
+
+    </Grid>
+</UserControl>

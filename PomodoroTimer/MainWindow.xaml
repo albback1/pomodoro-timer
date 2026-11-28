@@ -1,0 +1,201 @@
+﻿<Window x:Class="PomodoroTimer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:svg="http://sharpvectors.codeplex.com/svgc/"
+        xmlns:local="clr-namespace:PomodoroTimer"
+        mc:Ignorable="d"
+        Title="PomodoroTimer" Height="500" Width="880" MinWidth="880" MinHeight="500" Icon="Images/Tomato-logo-test.ico">
+
+
+    <Window.Resources>
+        <Style x:Key="NavigationButtonStyle" TargetType="{x:Type Button}">
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+                    <Setter Property="ToolTip" Value="Pause the timer to open settings or statistics." />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border Background="#FF979D94" CornerRadius="4">
+                                    <ContentPresenter Opacity="0.65"
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#FFB7D6A6">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30*" />
+            <RowDefinition Height="65*" />
+            <RowDefinition Height="65*" />
+            <RowDefinition Height="65*" />
+            <RowDefinition Height="65*" />
+            <RowDefinition Height="65*" />
+            <RowDefinition Height="20*" />
+            <RowDefinition Height="86*" />
+            <RowDefinition Height="60*" />
+            <RowDefinition Height="39*" />
+
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="80*" />
+            <ColumnDefinition Width="97*" />
+            <ColumnDefinition Width="97*" />
+            <ColumnDefinition Width="56*" />
+            <ColumnDefinition Width="110*" />
+            <ColumnDefinition Width="110*" />
+            <ColumnDefinition Width="56*" />
+            <ColumnDefinition Width="97*" />
+            <ColumnDefinition Width="97*" />
+            <ColumnDefinition Width="80*" />
+        </Grid.ColumnDefinitions>
+
+        <!--Timer Block-->
+        <!--Toggle Button-->
+        <Viewbox Grid.Row="7" Grid.Column="4" Stretch="Uniform">
+            <Button 
+                    x:Name="ToggleButton" 
+                    Width="102" Height="101" 
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Click="ToggleButton_Click" 
+                    Background="{x:Null}"
+                    BorderThickness="0">
+                <svg:SvgViewbox
+                       x:Name="ToggleButtonImage" 
+                       Source="{Binding ToggleButtonImageSource}" 
+                       Stretch="Uniform" 
+                       Height="68" 
+                       Width="58" 
+                       RenderTransformOrigin="0.48,0.509" Cursor="Hand"/>
+
+            </Button>
+        </Viewbox>
+        
+        <!--Reset Button-->
+        <Viewbox Grid.Row="7" Grid.Column="5" Stretch="Uniform">
+            <Button 
+                    x:Name="ResetButton"
+                    Click="ResetButton_Click"
+                    BorderThickness="0" 
+                    Background="{x:Null}"
+                    Width="100" Height="101" 
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                <svg:SvgViewbox x:Name="ResetButtonImage" 
+                       Source="pack://application:,,,/PomodoroTimer;component/Images/ResetButton.svg" 
+                       Stretch="Uniform" 
+                       Height="72" 
+                       Width="78" Cursor="Hand"/>
+
+            </Button>
+        </Viewbox>
+
+        <!--Timer Image-->
+        <Viewbox Stretch="Uniform" Grid.Column="4" Grid.ColumnSpan="2" Grid.Row="2" Grid.RowSpan="6" Margin="0,0,0,81">
+            <Grid>
+                <svg:SvgViewbox 
+                   x:Name="Tomato" 
+                   Source="pack://application:,,,/PomodoroTimer;component/Images/TomatoLogo.svg"
+                   HorizontalAlignment="Stretch"
+                   VerticalAlignment="Stretch"
+                   Stretch="Uniform"
+                   Width="200" 
+                   Height="200" MinWidth="200" MinHeight="200" MaxWidth="700" MaxHeight="700"  />
+
+                <TextBlock 
+                       x:Name="TimeTextBlock" 
+                       FontSize="48"
+                       Text="25:00" 
+                       Foreground="#FFEFEFEF" 
+                       FontWeight="Bold" 
+                       FontFamily="Franklin Gothic Demi" 
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       MinWidth="130" TextAlignment="Center"  Margin="0,100,0,0" />
+            </Grid>
+        </Viewbox>
+
+        <!--Status Text-->
+        <Viewbox Grid.Row="1" Grid.Column="4" Stretch="Uniform" Grid.ColumnSpan="2"
+                 x:Name="StatusText"
+                 >
+            <Grid>
+                <svg:SvgViewbox Source="{Binding StatusImageSource}"/>
+
+            </Grid>
+        </Viewbox>
+
+
+        <!--Count of Work Periods-->
+        <Viewbox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" Stretch="Uniform">
+            <Grid>
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/CurrentPom.svg"/>
+            </Grid>
+        </Viewbox>
+
+        <Viewbox Grid.Row="7" Grid.Column="3" Stretch="Uniform">
+            <TextBlock 
+                   x:Name="CurrentPomodoroBlock" 
+                   FontSize="40"
+                   Text="0" 
+                   Foreground="#FFEFEFEF" 
+                   FontWeight="Bold" 
+                   FontFamily="Franklin Gothic Demi" 
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"/>
+        </Viewbox>
+        <!--VERSION-->
+        <Viewbox Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+        <TextBlock 
+                Text="ver. 1.0.0"
+                Foreground="#FFEFEFEF" 
+                FontWeight="Bold"
+            />
+        </Viewbox>
+        
+        <!--Settings and Statistics buttons-->
+        <Viewbox Grid.Column="8" Grid.Row="1">
+            <Button x:Name="toSettings"
+                        Style="{StaticResource NavigationButtonStyle}"
+                        Click="OpenSettings_Click" 
+                        BorderThickness="0" 
+                        Background="{x:Null}"
+                        Cursor="Hand">
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/SettingsButton.svg"/>
+            </Button>
+        </Viewbox>
+
+        <Viewbox Grid.Row="1" Grid.Column="7">
+            <Button x:Name="toStatistics"
+                        Style="{StaticResource NavigationButtonStyle}"
+                    Click="OpenStatistics_Click"
+                    BorderThickness="0" 
+                    Background="{x:Null}"
+                    Cursor="Hand">
+                <svg:SvgViewbox Source="pack://application:,,,/PomodoroTimer;component/Images/StatisticsButton.svg"/>
+            </Button>
+        </Viewbox>
+        
+        <!--Settings panel-->
+        <ContentControl x:Name="SettingsPanel" Grid.Column="0" Grid.ColumnSpan="10" Grid.Row="0" Grid.RowSpan="10">
+            <local:SettingsControl Visibility="Collapsed" />
+        </ContentControl>
+        
+        <!--Statistics panel-->
+        <ContentControl x:Name="StatisticsPanel" Grid.Column="0" Grid.ColumnSpan="10" Grid.Row="0" Grid.RowSpan="10">
+            <local:StatisticsControl Visibility="Collapsed"/>
+        </ContentControl>
+
+
+    </Grid>
+</Window>

@@ -1,0 +1,18 @@
+<svg width="75" height="75" viewBox="0 0 75 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 25L10 15L40 15V25L10 25Z" fill="#FBFBFB"/>
+<path d="M55 10V0L65 0V10L55 10Z" fill="#FBFBFB"/>
+<path d="M55 20V10L65 10V20H55Z" fill="#FBFBFB"/>
+<path d="M55 30V20H65V30H55Z" fill="#FBFBFB"/>
+<path d="M45 10V0L55 0V10L45 10Z" fill="#FBFBFB"/>
+<path d="M30 45V35H40V45H30Z" fill="#FBFBFB"/>
+<path d="M40 55V45H50V55H40Z" fill="#FBFBFB"/>
+<path d="M20 25V15L30 15V25H20Z" fill="#FBFBFB"/>
+<path d="M65 30V20H75V30H65Z" fill="#FBFBFB"/>
+<path d="M10 55L10 45H20V55H10Z" fill="#FBFBFB"/>
+<path d="M10 65L10 55H20V65H10Z" fill="#FBFBFB"/>
+<path d="M10 75L10 65H20V75H10Z" fill="#FBFBFB"/>
+<path d="M0 55L0 45H10L10 55H0Z" fill="#FBFBFB"/>
+<path d="M20 75V65H30V75H20Z" fill="#FBFBFB"/>
+<path d="M30 55V45L60 45V55L30 55Z" fill="#FBFBFB"/>
+<path d="M30 35V25H40V35H30Z" fill="#FBFBFB"/>
+</svg>
