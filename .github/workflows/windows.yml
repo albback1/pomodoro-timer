@@ -1,0 +1,56 @@
+name: Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+      - name: Build installer
+        run: ./Build-Windows.ps1
+      - name: Check installation, launch and uninstall
+        shell: pwsh
+        run: |
+          $installer = (Get-ChildItem artifacts/Pomodoro-Setup-*-win-x64.exe).FullName
+          $target = Join-Path $env:RUNNER_TEMP 'Pomodoro smoke'
+          $setup = Start-Process $installer -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=`"$target`"" -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Setup failed ($($setup.ExitCode))." }
+
+          $application = Start-Process (Join-Path $target 'PomodoroTimer.exe') -WorkingDirectory $target -PassThru
+          try {
+              $deadline = (Get-Date).AddSeconds(30)
+              do {
+                  Start-Sleep -Milliseconds 250
+                  $application.Refresh()
+                  if ($application.HasExited) { throw "App exited ($($application.ExitCode))." }
+              } until ($application.MainWindowTitle -eq 'PomodoroTimer' -or (Get-Date) -ge $deadline)
+              if ($application.MainWindowTitle -ne 'PomodoroTimer') { throw "Main window did not open." }
+              if (-not (Test-Path (Join-Path $env:LOCALAPPDATA 'PomodoroTimer\pomodoro.db'))) {
+                  throw 'App did not initialize its database in LocalAppData.'
+              }
+          } finally {
+              if (-not $application.HasExited) { Stop-Process -Id $application.Id }
+          }
+
+          $uninstaller = (Get-ChildItem $target -Filter 'unins*.exe').FullName
+          $uninstall = Start-Process $uninstaller -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path (Join-Path $target 'PomodoroTimer.exe'))) {
+              throw 'Uninstallation failed.'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pomodoro-Setup-win-x64
+          path: artifacts/Pomodoro-Setup-*-win-x64.exe
+          if-no-files-found: error
